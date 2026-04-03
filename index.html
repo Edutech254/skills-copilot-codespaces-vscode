@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find free online certifications from top providers like Google, AWS, Microsoft, IBM, HubSpot, Cisco, freeCodeCamp, and more." />
+  <title>CertFinder – Discover Free Online Certifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-badge">✅ 100% Free Certifications</div>
+      <h1>Cert<span>Finder</span></h1>
+      <p>Discover free online certifications from the world's top providers. Boost your career without spending a dime.</p>
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-number" id="total-count">41</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Providers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">$0</span>
+          <span class="stat-label">Cost</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Search ===== -->
+  <div class="main-content">
+    <div class="search-section">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search certifications, providers, or topics…"
+          oninput="handleSearch(event)"
+          autocomplete="off"
+        />
+        <button class="search-clear-btn" onclick="clearFilters()">Clear All</button>
+      </div>
+    </div>
+
+    <!-- ===== Filters ===== -->
+    <section class="filters-section" aria-label="Filter certifications">
+      <div class="filters-top">
+        <h2>🎯 Filter Certifications</h2>
+        <button class="clear-all-btn" onclick="clearFilters()">Reset filters</button>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div id="category-filters" role="group" aria-label="Category filter"></div>
+      </div>
+
+      <!-- Level & Provider Dropdowns -->
+      <div class="selects-row">
+        <div class="select-wrapper filter-group" style="margin-bottom:0">
+          <label class="filter-label" for="level-filter">Level</label>
+          <select id="level-filter" onchange="filterByLevel(this.value)" aria-label="Filter by level">
+          </select>
+        </div>
+        <div class="select-wrapper filter-group" style="margin-bottom:0">
+          <label class="filter-label" for="provider-filter">Provider</label>
+          <select id="provider-filter" onchange="filterByProvider(this.value)" aria-label="Filter by provider">
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Results ===== -->
+    <div class="results-header">
+      <p id="results-count">Loading…</p>
+    </div>
+
+    <main id="certifications-grid" aria-label="Certifications list">
+      <!-- Cards rendered by JS -->
+    </main>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p>CertFinder &mdash; Helping learners find free certifications since 2024.</p>
+    <p style="margin-top:0.4rem">All certifications link to official provider pages. Always verify availability directly with the provider.</p>
+  </footer>
+
+  <script src="certifications.js"></script>
+</body>
+</html>
